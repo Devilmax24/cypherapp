@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CypherTalk{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Welcome, {{ user.username }}!</h1>
+            <p class="user-status">
+                {% if user.is_premium %}
+                    <span class="premium-badge"><i class="fas fa-crown"></i> Premium Member</span>
+                {% else %}
+                    <span class="free-badge"><i class="fas fa-user"></i> Free Member</span>
+                {% endif %}
+            </p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3><i class="fas fa-download"></i> Quick Access</h3>
+                <div class="quick-links">
+                    <a href="{{ url_for('pyq') }}" class="quick-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>PYQs</span>
+                    </a>
+                    <a href="{{ url_for('notes') }}" class="quick-link">
+                        <i class="fas fa-sticky-note"></i>
+                        <span>Notes</span>
+                    </a>
+                    <a href="{{ url_for('mentors') }}" class="quick-link">
+                        <i class="fas fa-users"></i>
+                        <span>Mentors</span>
+                    </a>
+                    <a href="{{ url_for('resources') }}" class="quick-link">
+                        <i class="fas fa-book"></i>
+                        <span>All Resources</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-line"></i> Your Statistics</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Resources Downloaded</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label">Mentors Connected</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3><i class="fas fa-upload"></i> Upload Resource</h3>
+                <form method="POST" action="{{ url_for('upload_resource') }}" class="upload-form">
+                    <input type="text" name="title" placeholder="Resource Title" required>
+                    <textarea name="description" placeholder="Description" rows="3"></textarea>
+                    <select name="resource_type" required>
+                        <option value="">Select Type</option>
+                        <option value="pyq">PYQ</option>
+                        <option value="notes">Notes</option>
+                        <option value="semester">Semester Paper</option>
+                    </select>
+                    <input type="text" name="semester" placeholder="Semester (optional)">
+                    <input type="text" name="subject" placeholder="Subject (optional)">
+                    <button type="submit" class="btn-primary">Upload</button>
+                </form>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3><i class="fas fa-bell"></i> Recent Updates</h3>
+                <div class="updates">
+                    <div class="update">
+                        <div class="update-date">Today</div>
+                        <div class="update-text">New PYQs added for Semester 5</div>
+                    </div>
+                    <div class="update">
+                        <div class="update-date">Yesterday</div>
+                        <div class="update-text">5 new mentors joined</div>
+                    </div>
+                    <div class="update">
+                        <div class="update-date">2 days ago</div>
+                        <div class="update-text">Study notes updated for Mathematics</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="resources-preview">
+            <h2>Recommended Resources</h2>
+            <div class="resources-grid">
+                <!-- Resources will be dynamically loaded -->
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h4>Computer Science PYQ 2023</h4>
+                        <p>Previous year questions with solutions</p>
+                        <div class="resource-meta">
+                            <span>Semester 6</span>
+                            <span>PDF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="btn-download">Download</a>
+                </div>
+                
+                <div class="resource-item">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="resource-info">
+                        <h4>Mathematics Complete Notes</h4>
+                        <p>Comprehensive notes for all chapters</p>
+                        <div class="resource-meta">
+                            <span>Semester 2</span>
+                            <span>PDF</span>
+                        </div>
+                    </div>
+                    <a href="#" class="btn-download">Download</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
